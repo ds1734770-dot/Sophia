@@ -96,10 +96,10 @@
 
 #     #     return False, "No matching applications found."
 
-import json
 
 from app.settings.paths import APPLICATION_DATABASE
 from app.computer.application_discovery.discovery_manager import DiscoveryManager
+from app.settings.json_files import read_json, write_json
 
 
 class ApplicationIndexer:
@@ -119,22 +119,7 @@ class ApplicationIndexer:
 
     def save(self, applications):
 
-        self.database.parent.mkdir(
-            parents=True,
-            exist_ok=True
-        )
-
-        with open(
-            self.database,
-            "w",
-            encoding="utf-8"
-        ) as f:
-
-            json.dump(
-                applications,
-                f,
-                indent=4
-            )
+        write_json(self.database, applications, indent=4)
 
         return len(applications)
 
@@ -142,16 +127,7 @@ class ApplicationIndexer:
 
     def load(self):
 
-        if not self.database.exists():
-            return []
-
-        with open(
-            self.database,
-            "r",
-            encoding="utf-8"
-        ) as f:
-
-            return json.load(f)
+        return read_json(self.database, [])
 
     # ----------------------------
 

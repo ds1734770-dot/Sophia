@@ -5,6 +5,7 @@ Tools for seeing and adding integrations (MCP servers and plugins).
 import json
 import re
 
+from app.settings.json_files import write_json
 from app.tools.mcp_bridge import load_config
 from app.tools.registry import Risk, Tool
 
@@ -39,18 +40,26 @@ def register_integration_tools(registry, bridge, config_path, plugins):
             with open(config_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
 
-        except (OSError, ValueError):
+        except FileNotFoundError:
             data = {}
+
+        except (OSError, ValueError) as e:
+
+            # never replace a file the user wrote by hand because of a typo
+            return False, (
+                f"{config_path.name} has an error ({e}), so I did not change it. "
+                "Fix or remove it, then ask again."
+            )
+
+        if not isinstance(data, dict):
+            return False, f"{config_path.name} is not a JSON object, so I did not change it."
 
         data.setdefault("servers", {})[name] = {
             "command": command,
             "args": [str(a) for a in (args or [])],
         }
 
-        config_path.parent.mkdir(parents=True, exist_ok=True)
-
-        with open(config_path, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2)
+        write_json(config_path, data)
 
         return True, (
             f"Added '{name}'. Restart Sophia to connect it. If it needs an "

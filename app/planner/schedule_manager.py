@@ -1,4 +1,4 @@
-import json
+from app.settings.json_files import read_json, write_json
 from app.settings.paths import SCHEDULE_FILE
 
 
@@ -9,22 +9,10 @@ class ScheduleManager:
         self.schedules = self.load()
 
     def load(self):
-        if not self.file.exists():
-            return {}
-
-        try:
-            with open(self.file, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except (OSError, ValueError):
-            return {}
+        return read_json(self.file, {})
 
     def save(self):
-        with open(self.file, "w", encoding="utf-8") as f:
-            json.dump(
-                self.schedules,
-                f,
-                indent=4
-            )
+        write_json(self.file, self.schedules, indent=4)
 
     def add_schedule(self, date, time, task):
 

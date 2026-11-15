@@ -8,7 +8,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sophia-assistant"
-version = "0.3.0"
+version = "0.3.1"
 description = "A personal AI assistant for macOS and Windows: voice, chat, apps, files and screen control, powered by Gemini."
 readme = "README.md"
 license = "MIT"
@@ -100,6 +100,7 @@ files = [
     "app/computer/shell_runner.py",
     "app/agent/guard.py",
     "app/tools/plugins.py",
+    "app/settings/json_files.py",
 ]
 ignore_missing_imports = true
 follow_imports = "silent"
@@ -114,5 +115,5 @@ omit = ["app/ui/*"]
 skip_covered = true
 
 [[tool.mypy.overrides]]
-module = ["app.file.path_guard", "app.computer.shell_runner", "app.agent.guard", "app.tools.plugins"]
+module = ["app.file.path_guard", "app.computer.shell_runner", "app.agent.guard", "app.tools.plugins", "app.settings.json_files"]
 disallow_untyped_defs = true

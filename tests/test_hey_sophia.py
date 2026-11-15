@@ -162,3 +162,14 @@ def test_speech_wake_word_refuses_to_start_without_a_recognizer():
 
     with pytest.raises(RuntimeError):
         listener.start()
+
+
+def test_a_missing_microphone_is_explained_in_plain_words():
+
+    from app.ui.main_window import wake_failure_message
+
+    message = wake_failure_message("Error querying device -1")
+
+    assert "microphone" in message and "Hands-free" in message and "querying" not in message
+
+    assert "retry" in wake_failure_message("something else")

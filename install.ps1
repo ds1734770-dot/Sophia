@@ -1,8 +1,8 @@
 # Sophia installer for Windows 10/11 (PowerShell).
 #
-#   irm https://raw.githubusercontent.com/ds1734770-dot/Sophia/v0.3.0/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/ds1734770-dot/Sophia/v0.3.1/install.ps1 | iex
 #
-# Installs release v0.3.0 ($env:SOPHIA_VERSION to choose another tag, or
+# Installs release v0.3.1 ($env:SOPHIA_VERSION to choose another tag, or
 # "main" for the latest code). Puts Sophia in %USERPROFILE%\Sophia ($env:SOPHIA_DIR to change), Python
 # 3.12 and its packages in %USERPROFILE%\.venvs\sophia, adds a `sophia`
 # command, then runs the first-run setup (API key, app scan, microphone
@@ -11,7 +11,7 @@
 $ErrorActionPreference = "Stop"
 
 $Repo   = if ($env:SOPHIA_REPO)   { $env:SOPHIA_REPO }   else { "https://github.com/ds1734770-dot/Sophia" }
-$Version = if ($env:SOPHIA_VERSION) { $env:SOPHIA_VERSION } else { "v0.3.0" }
+$Version = if ($env:SOPHIA_VERSION) { $env:SOPHIA_VERSION } else { "v0.3.1" }
 $Dir    = if ($env:SOPHIA_DIR)    { $env:SOPHIA_DIR }    else { Join-Path $HOME "Sophia" }
 $Venv   = if ($env:SOPHIA_VENV)   { $env:SOPHIA_VENV }   else { Join-Path $HOME ".venvs\sophia" }
 $Bin    = Join-Path $HOME ".local\bin"

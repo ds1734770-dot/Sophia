@@ -269,3 +269,27 @@ def test_personal_statements_are_extracted(text):
 def test_other_messages_are_not(text):
 
     assert not MemoryFilter.should_extract(text)
+
+
+@pytest.mark.parametrize("error, says", [
+    ("400 INVALID_ARGUMENT. {'message': 'API key not valid. Please pass a valid API key.', 'reason': 'API_KEY_INVALID'}", "API key"),
+    ("403 PERMISSION_DENIED", "API key"),
+    ("[Errno 8] nodename nor servname provided, or not known", "internet"),
+    ("429 RESOURCE_EXHAUSTED", "quota"),
+    ("503 UNAVAILABLE", "busy"),
+])
+def test_ai_errors_tell_the_user_what_to_do(error, says):
+
+    from app.brain.engines.chat_engine import ChatEngine
+
+    engine = ChatEngine.__new__(ChatEngine)
+
+    class Failing:
+        def generate(self, *a, **k):
+            raise RuntimeError(error)
+
+    engine.client = Failing()
+
+    result = engine.chat([], "")
+
+    assert not result["success"] and says in result["response"]

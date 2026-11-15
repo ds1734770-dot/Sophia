@@ -8,10 +8,10 @@ the list is used. Cooldowns are remembered, so later messages skip a dead
 model at once instead of waiting for it to time out.
 """
 
-import json
 import re
 import time
 from datetime import date
+from app.settings.json_files import read_json, write_json
 
 # Quota/availability errors: try another model
 QUOTA_MARKERS = ("429", "RESOURCE_EXHAUSTED")
@@ -131,12 +131,7 @@ class UsageTracker:
 
     def _load(self):
 
-        try:
-            with open(self.path, "r", encoding="utf-8") as f:
-                return json.load(f)
-
-        except (OSError, ValueError):
-            return {}
+        return read_json(self.path, {})
 
     def record(self, model, outcome):
 
@@ -153,10 +148,7 @@ class UsageTracker:
             counts = data.setdefault(today, {}).setdefault(model, {})
             counts[outcome] = counts.get(outcome, 0) + 1
 
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-
-            with open(self.path, "w", encoding="utf-8") as f:
-                json.dump(data, f, indent=2)
+            write_json(self.path, data)
 
         except Exception:
             pass

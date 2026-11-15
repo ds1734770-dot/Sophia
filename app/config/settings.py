@@ -28,7 +28,9 @@ class Settings:
     def __init__(self):
         # Application
         self.app_name = os.getenv("APP_NAME") or "Sophia"
-        self.version = os.getenv("VERSION") or "0.1.0"
+        from app import __version__
+
+        self.version = __version__
         self.debug = (os.getenv("DEBUG") or "").lower() in ("1", "true", "yes")
 
         # AI

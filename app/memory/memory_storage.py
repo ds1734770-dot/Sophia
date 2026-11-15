@@ -1,5 +1,4 @@
-import json
-import os
+from app.settings.json_files import read_json, write_json
 from app.settings.paths import MEMORY_FILE
 
 
@@ -13,28 +12,9 @@ class MemoryStorage:
     @staticmethod
     def load():
 
-        if not os.path.exists(MemoryStorage.FILE_NAME):
-            return []
-
-        with open(
-            MemoryStorage.FILE_NAME,
-            "r",
-            encoding="utf-8"
-        ) as file:
-
-            return json.load(file)
+        return read_json(MemoryStorage.FILE_NAME, [])
 
     @staticmethod
     def save(history):
 
-        with open(
-            MemoryStorage.FILE_NAME,
-            "w",
-            encoding="utf-8"
-        ) as file:
-
-            json.dump(
-                history[-MemoryStorage.MAX_SAVED:],
-                file,
-                indent=4
-            )
+        write_json(MemoryStorage.FILE_NAME, history[-MemoryStorage.MAX_SAVED:], indent=4)

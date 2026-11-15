@@ -4,10 +4,10 @@ timers and recurring routines at the right time and tells the user
 (pop-up, voice, chat) without being asked.
 """
 
-import json
 import logging
 import threading
 from datetime import datetime, timedelta
+from app.settings.json_files import read_json, write_json
 
 log = logging.getLogger("sophia.reminders")
 
@@ -35,20 +35,13 @@ class JsonStore:
 
     def _load(self):
 
-        try:
+        default = self.default()
 
-            with open(self.path, "r", encoding="utf-8") as f:
-                return json.load(f)
-
-        except (OSError, ValueError):
-            return self.default()
+        return read_json(self.path, default)
 
     def save(self):
 
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-
-        with open(self.path, "w", encoding="utf-8") as f:
-            json.dump(self.data, f, indent=2, ensure_ascii=False)
+        write_json(self.path, self.data)
 
 
 class TimerStore(JsonStore):

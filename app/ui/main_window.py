@@ -143,6 +143,38 @@ def _default_beep():
         pass
 
 
+def wake_failure_message(error):
+    """
+    Why hands-free could not start, in words a user can act on.
+    """
+
+    text = str(error)
+    lowered = text.lower()
+
+    if "querying device" in lowered or "no default input" in lowered or "invalid device" in lowered:
+
+        where = (
+            "allow microphone access for the app you started Sophia from in System Settings > "
+            "Privacy & Security > Microphone"
+            if sys.platform == "darwin"
+            else "check Settings > Privacy & security > Microphone"
+        )
+
+        return (
+            "I couldn't find a microphone, so hands-free (\"Hey Sophia\") is off. Connect one or "
+            f"{where}, then turn on Hands-free in the menu. Typing works as usual."
+        )
+
+    if "permission" in lowered or "not authorized" in lowered:
+
+        return (
+            "I'm not allowed to use the microphone, so hands-free is off. Allow microphone access, "
+            "restart Sophia, then turn on Hands-free in the menu."
+        )
+
+    return f"I couldn't start hands-free listening ({text}). Turn it on again from the menu to retry."
+
+
 def make_mic_icon(color="#e8eaf0"):
     """
     A microphone glyph drawn in code (the emoji renders inconsistently).
@@ -1502,9 +1534,11 @@ class MainWindow(QMainWindow):
 
         self.status.setText("Ready")
 
-        self.chat.add(f"I couldn't start the wake word: {error}", "bot")
+        message = wake_failure_message(error)
 
-        self.hint.emit(f"I couldn't start the wake word: {error}")
+        self.chat.add(message, "bot")
+
+        self.hint.emit(message)
 
     def _on_wake(self):
 

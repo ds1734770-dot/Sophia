@@ -2,8 +2,8 @@
 Notes and to-dos kept in data/notes.json.
 """
 
-import json
 from datetime import datetime
+from app.settings.json_files import read_json, write_json
 
 
 class NoteStore:
@@ -18,13 +18,7 @@ class NoteStore:
 
     def _load(self):
 
-        try:
-
-            with open(self.path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-
-        except (OSError, ValueError):
-            data = {}
+        data = read_json(self.path, {})
 
         data.setdefault("notes", [])
         data.setdefault("todos", [])
@@ -34,10 +28,7 @@ class NoteStore:
 
     def _save(self):
 
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-
-        with open(self.path, "w", encoding="utf-8") as f:
-            json.dump(self.data, f, indent=2, ensure_ascii=False)
+        write_json(self.path, self.data)
 
     def _new_id(self):
 

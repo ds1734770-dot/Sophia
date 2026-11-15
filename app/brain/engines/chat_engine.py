@@ -84,6 +84,36 @@ class ChatEngine:
                     ),
                 }
 
+            # The key is wrong, revoked or not allowed to use Gemini
+            if any(marker in error for marker in (
+                "API_KEY_INVALID", "API key not valid", "API key expired",
+                "PERMISSION_DENIED", "UNAUTHENTICATED", "401",
+            )):
+
+                return {
+                    "success": False,
+                    "response": (
+                        "Gemini did not accept the API key. Check it at "
+                        "https://aistudio.google.com/apikey, then enter it again with "
+                        "`sophia --setup` (or fix GEMINI_API_KEY in your .env file)."
+                    ),
+                }
+
+            # No internet, or Google cannot be reached
+            if any(marker in error for marker in (
+                "nodename nor servname", "Name or service not known", "getaddrinfo",
+                "ConnectError", "Network is unreachable", "No address associated",
+                "Failed to establish a new connection",
+            )):
+
+                return {
+                    "success": False,
+                    "response": (
+                        "I can't reach Gemini. Check your internet connection. "
+                        "Simple commands (open an app, the time, volume, timers) still work."
+                    ),
+                }
+
             # Anything else
             return {
                 "success": False,
