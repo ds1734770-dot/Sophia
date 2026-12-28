@@ -21,6 +21,7 @@ comtypes (MIT) and uiautomation (Apache-2.0) and leaves out PyObjC (MIT).
 | tqdm | MPL-2.0 and MIT. Unmodified progress bars of model downloads. |
 | tld | MPL-1.1 / GPL-2.0 / LGPL-2.1 (chosen: MPL-1.1). Unmodified, used by trafilatura. |
 | numpy | BSD-3-Clause with bundled permissive parts (0BSD, MIT, Zlib, CC0). |
+| scipy | BSD-3-Clause. Its wheels bundle GCC runtime libraries: GPL-3.0 with the GCC Runtime Library Exception and, on macOS, libquadmath (LGPL-2.1-or-later). Used unmodified. |
 
 ## All Python packages
 
@@ -49,7 +50,7 @@ comtypes (MIT) and uiautomation (Apache-2.0) and leaves out PyObjC (MIT).
 | [distro](https://github.com/python-distro/distro) | 1.9.0 | Apache Software License |
 | [edge-tts](https://github.com/rany2/edge-tts) | 7.2.8 | GNU Lesser General Public License v3 (LGPLv3) |
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | 1.2.1 | MIT License |
-| [filelock](https://github.com/tox-dev/py-filelock) | 4.2.1 | MIT |
+| [filelock](https://github.com/tox-dev/py-filelock) | 4.7.0 | MIT |
 | [flatbuffers](https://google.github.io/flatbuffers/) | 25.12.19 | Apache Software License |
 | [frozenlist](https://github.com/aio-libs/frozenlist) | 1.8.0 | Apache-2.0 |
 | [fsspec](https://github.com/fsspec/filesystem_spec) | 2026.9.0 | BSD-3-Clause |
@@ -73,7 +74,7 @@ comtypes (MIT) and uiautomation (Apache-2.0) and leaves out PyObjC (MIT).
 | [jusText](https://github.com/miso-belica/jusText) | 3.0.2 | BSD License |
 | [keyring](https://github.com/jaraco/keyring) | 25.7.0 | MIT |
 | [lxml](https://lxml.de/) | 6.1.3 | BSD-3-Clause |
-| [lxml_html_clean](https://github.com/fedora-python/lxml_html_clean/) | 0.4.5 | BSD-3-Clause |
+| [lxml_html_clean](https://github.com/fedora-python/lxml_html_clean/) | 0.4.9 | BSD-3-Clause |
 | [mcp](https://modelcontextprotocol.io) | 2.3.0 | MIT License |
 | [mcp-types](https://modelcontextprotocol.io) | 2.3.0 | MIT License |
 | [more-itertools](https://github.com/more-itertools/more-itertools) | 11.1.0 | MIT |
@@ -107,7 +108,7 @@ comtypes (MIT) and uiautomation (Apache-2.0) and leaves out PyObjC (MIT).
 | [pyobjc-framework-Cocoa](https://github.com/ronaldoussoren/pyobjc) | 13.0 | MIT |
 | [pyobjc-framework-CoreText](https://github.com/ronaldoussoren/pyobjc) | 13.0 | MIT |
 | [pyobjc-framework-Quartz](https://github.com/ronaldoussoren/pyobjc) | 13.0 | MIT |
-| [pypdf](https://github.com/py-pdf/pypdf) | 6.21.4 | BSD-3-Clause |
+| [pypdf](https://github.com/py-pdf/pypdf) | 7.4.2 | BSD-3-Clause |
 | [pyperclip](https://github.com/asweigart/pyperclip) | 1.11.0 | BSD License |
 | [PyRect](https://github.com/asweigart/pyrect) | 0.2.0 | BSD License |
 | [PyScreeze](https://github.com/asweigart/pyscreeze) | 1.0.1 | MIT License |

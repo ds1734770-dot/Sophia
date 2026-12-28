@@ -18,6 +18,7 @@ All notable changes. Versions follow [Semantic Versioning](https://semver.org/);
 
 ### Changed
 - Sophia asks before WhatsApp calls and messages, clicking, typing and screen tasks (`SCREEN_AUTONOMY` now defaults to `ask`; set `auto` for the old behaviour).
+- Updated filelock, lxml_html_clean and pypdf (now 7.x) to versions without known vulnerabilities.
 - Dependabot no longer proposes major-version upgrades (they conflict with other pins and need manual review); security updates still arrive.
 
 ## [0.3.0] - 2026-11-15

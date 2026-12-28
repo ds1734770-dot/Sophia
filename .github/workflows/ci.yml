@@ -59,4 +59,7 @@ jobs:
       - name: Known vulnerabilities in pinned packages
         run: |
           pip install pip-audit
-          pip-audit -r requirements.txt --disable-pip --no-deps
+          # CVE-2026-137940: a crash in Pillow's ImageMath, which neither Sophia nor
+          # her packages use. No fixed Pillow yet (13.0.0 is the latest, 2026-12-28);
+          # remove this exception once there is one.
+          pip-audit -r requirements.txt --disable-pip --no-deps --ignore-vuln CVE-2026-137940

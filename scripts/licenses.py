@@ -22,7 +22,7 @@ TOOLS = {
     "pip-licenses", "prettytable", "wcwidth", "pytest", "pytest-cov", "coverage", "iniconfig",
     "pluggy", "ruff", "pip-audit", "mypy", "mypy_extensions", "librt", "pathspec", "tomli",
     "cyclonedx-python-lib", "license-expression", "boolean.py", "packageurl-python",
-    "py-serializable", "sortedcontainers", "defusedxml", "pip-requirements-parser", "pip-api",
+    "py-serializable", "sortedcontainers", "defusedxml", "pip-requirements-parser", "pip-api", "pip_api",
     "toml", "CacheControl", "msgpack", "platformdirs", "rich", "markdown-it-py", "mdurl",
     "pyparsing", "pip", "setuptools", "wheel", "uv", "packaging", "Pygments",
 }
@@ -43,6 +43,7 @@ REVIEWED = {
     "tqdm": "MPL-2.0 and MIT. Unmodified progress bars of model downloads.",
     "tld": "MPL-1.1 / GPL-2.0 / LGPL-2.1 (chosen: MPL-1.1). Unmodified, used by trafilatura.",
     "numpy": "BSD-3-Clause with bundled permissive parts (0BSD, MIT, Zlib, CC0).",
+    "scipy": "BSD-3-Clause. Its wheels bundle GCC runtime libraries: GPL-3.0 with the GCC Runtime Library Exception and, on macOS, libquadmath (LGPL-2.1-or-later). Used unmodified.",
 }
 
 MODELS = """\
