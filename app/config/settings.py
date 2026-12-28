@@ -42,10 +42,10 @@ class Settings:
         # Which voice speaks: "piper" (offline neural voice, the default),
         # "edge" (Microsoft's online neural voice) or "windows"
         self.tts_engine = (os.getenv("TTS_ENGINE") or "piper").strip().lower()
-        # The screen agent. autonomy: "auto" (works through a task without
-        # asking), "plan" or "ask" (confirm). SCREEN_BLOCKED adds window-title
+        # The screen agent. autonomy: "ask" (confirm first, the default) or
+        # "auto" (works through a task without asking). SCREEN_BLOCKED adds window-title
         # words she must never touch (comma separated).
-        self.screen_autonomy = (os.getenv("SCREEN_AUTONOMY") or "auto").strip().lower()
+        self.screen_autonomy = (os.getenv("SCREEN_AUTONOMY") or "ask").strip().lower()
         self.screen_max_steps = int(os.getenv("SCREEN_MAX_STEPS") or 25)
         self.screen_max_seconds = int(os.getenv("SCREEN_MAX_SECONDS") or 180)
         self.screen_blocked = [

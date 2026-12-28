@@ -202,7 +202,7 @@ Sophia can operate whatever is on your screen, the way a person would, in three 
 2. **Skills, no AI:** "Open WhatsApp and call Srino", "video call Mom on WhatsApp", "message Raj on WhatsApp saying I'll be late". They open WhatsApp, find the chat, and call or send through the accessibility tree, so they are quick and do not use the Gemini quota. If WhatsApp is not signed in, she says so.
 3. **The screen agent, for anything else:** "search YouTube for lofi and play the first video". Gemini decides each step; after every action it is shown the screen again (numbered controls and what changed) to check its own work. It stops when it is done, when it needs to ask you something, at 25 steps or 3 minutes, or when you stop it.
 
-**Autonomy.** By default she works through a task without asking (`SCREEN_AUTONOMY=auto`); `ask` makes her confirm each click and keystroke. While she works, an amber border and a "Sophia is working" pill show on the screen, ripples mark where she clicks, and every step appears in the chat's live steps card.
+**Autonomy.** By default (`SCREEN_AUTONOMY=ask`) she asks before a WhatsApp call or message, before each click or typing request, and once before a whole screen task; `auto` lets her act without asking. While she works, an amber border and a "Sophia is working" pill show on the screen, ripples mark where she clicks, and every step appears in the chat's live steps card.
 
 **Stopping her.** Press **Ctrl+Alt+X** (`STOP_HOTKEY`), click the red **Stop** chip, or throw the mouse into a screen corner. The next action is refused and the task ends.
 
@@ -219,7 +219,7 @@ Gemini decides. Sophia gives it a set of tools (open app, search the web, read a
 Every action goes through one registry with three tiers:
 
 - **Runs immediately:** reading and low-risk actions (open an app, search the web, find or read files, check status).
-- **Asks first:** closing apps, writing, renaming, moving or copying files, clicking and typing on the screen (with `SCREEN_AUTONOMY=ask`), running shell commands. Answer **Yes**, **No**, or **Always allow** to stop asking for that kind of action until Sophia restarts. Shell commands can never be "always allowed". Looking at the screen (a screenshot sent to Gemini) happens when a request needs it; turn on **Ask before looking at my screen** in the chat menu to confirm each one.
+- **Asks first:** closing apps, writing, renaming, moving or copying files, clicking and typing on the screen, WhatsApp calls and messages (unless `SCREEN_AUTONOMY=auto`), running shell commands. Answer **Yes**, **No**, or **Always allow** to stop asking for that kind of action until Sophia restarts. Shell commands can never be "always allowed". Looking at the screen (a screenshot sent to Gemini) happens when a request needs it; turn on **Ask before looking at my screen** in the chat menu to confirm each one.
 - **Asks with a warning:** deleting files (they go to the Recycle Bin or Trash), shutdown or restart (30 second countdown), shell commands that change things, adding integrations.
 
 Rules that apply on top:
@@ -364,7 +364,7 @@ Gemini model names change often: when Google retires one, set `MODEL_NAME` and `
 | `WAKE_THRESHOLD` | `0.5` | openWakeWord models only: lower is more sensitive |
 | `HIDE_HOTKEY` | `alt+s` (Mac: `ctrl+alt+h`) | Global shortcut that hides or shows the car (`alt` is Option and `win` is Cmd on a Mac) |
 | `STOP_HOTKEY` | `ctrl+alt+x` | Stops a screen task at once |
-| `SCREEN_AUTONOMY` | `auto` | `auto` works through a task without asking; `ask` confirms every click and keystroke |
+| `SCREEN_AUTONOMY` | `ask` | `ask` confirms WhatsApp, clicks and typing, and a whole screen task once; `auto` acts without asking |
 | `SCREEN_MAX_STEPS` / `SCREEN_MAX_SECONDS` | `25` / `180` | Limits for one screen task |
 | `SCREEN_BLOCKED` | (empty) | Extra window-title words she must never touch (comma separated) |
 | `CAR_WIDTH` | `130` | Width of the car in pixels (70 to 300) |

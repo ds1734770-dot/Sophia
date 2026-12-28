@@ -36,10 +36,13 @@ def known_folders(home=None):
         "Desktop", "Documents", "Downloads", "Pictures", "Music", "Videos"
     )
 
+    # On Windows, OneDrive may hold the real folder. On a Mac the real one is
+    # always in the home folder; a leftover ~/OneDrive may not even be writable.
+    bases = (home,) if IS_MAC else (home / "OneDrive", home)
+
     for name in names:
 
-        # OneDrive may hold the real folder
-        for base in (home / "OneDrive", home):
+        for base in bases:
 
             path = base / name
 

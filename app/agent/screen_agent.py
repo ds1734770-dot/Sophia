@@ -101,7 +101,7 @@ def register_skill_tools(registry, skills, screen_policy=None):
 
     def risk(args):
 
-        return Risk.SAFE if policy.get("autonomy", "auto") == "auto" else Risk.CONFIRM
+        return Risk.SAFE if policy.get("autonomy", "ask") == "auto" else Risk.CONFIRM
 
     registry.register(Tool(
         name="whatsapp_call",
@@ -160,8 +160,8 @@ def register_do_on_screen(registry, agent, screen_policy=None):
         parameters={"task": {"type": "string"}},
         required=["task"],
         risk=Risk.CONFIRM,
-        # fully autonomous unless the user chose to be asked
-        risk_fn=lambda args: Risk.SAFE if policy.get("autonomy", "auto") == "auto" else Risk.CONFIRM,
+        # asks once for the whole task, unless the user chose "auto"
+        risk_fn=lambda args: Risk.SAFE if policy.get("autonomy", "ask") == "auto" else Risk.CONFIRM,
         preview=lambda a: f"I'm about to do this on your screen: {a['task']}",
         handler=run,
     ))

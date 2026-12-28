@@ -11,11 +11,13 @@ All notable changes. Versions follow [Semantic Versioning](https://semver.org/);
 - A rejected API key or no internet connection now gets a message that says what to do, instead of "Something went wrong".
 - A missing microphone is explained in plain words (how to connect or allow one) instead of "Error querying device -1".
 - The app reports its real version (it said 0.1.0).
+- On a Mac, "Documents" and the other everyday folders no longer point to a leftover `~/OneDrive` folder.
 
 ### Added
 - SUPPORT.md, CodeQL security analysis, a version consistency test, README sections on why Sophia exists, the technology stack, memory use, known limitations and acknowledgements.
 
 ### Changed
+- Sophia asks before WhatsApp calls and messages, clicking, typing and screen tasks (`SCREEN_AUTONOMY` now defaults to `ask`; set `auto` for the old behaviour).
 - Dependabot no longer proposes major-version upgrades (they conflict with other pins and need manual review); security updates still arrive.
 
 ## [0.3.0] - 2026-11-15
