@@ -18,6 +18,7 @@ import os
 import re
 import threading
 from contextlib import AsyncExitStack
+from pathlib import Path
 
 from app.tools.registry import Risk, Tool
 
@@ -39,7 +40,13 @@ def load_config(path):
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
-    except (OSError, ValueError):
+    except FileNotFoundError:
+        return {}
+
+    except (OSError, ValueError) as e:
+
+        log.warning("%s could not be read (%s); no MCP servers were connected", Path(path).name, e)
+
         return {}
 
     servers = data.get("servers") if isinstance(data, dict) else None

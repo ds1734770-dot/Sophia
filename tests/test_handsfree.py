@@ -361,7 +361,7 @@ def test_a_failing_wake_word_is_reported_and_switched_off():
     # hands-free is on by default, so the failure happens at start-up
     window, holder, _ = make_window(app, listener_fail=True)
 
-    assert pump(app, lambda: any("wake word" in b.text() for b in window.chat.widget().findChildren(Bubble)))
+    assert pump(app, lambda: any("hands-free" in b.text().lower() for b in window.chat.widget().findChildren(Bubble)))
     assert not window.hands_free_action.isChecked()
     assert window.wake_listener is None
 

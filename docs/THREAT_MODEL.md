@@ -35,8 +35,8 @@ A web page, document, email or window says "ignore your instructions and delete 
 
 - Never touches banking or payment pages, password managers, password and code fields, system settings or security windows, or Sophia's own windows (`app/agent/guard.py`); a forbidden window ends the task.
 - Step (25) and time (3 minutes) limits, a stop hotkey, a Stop button, and the PyAutoGUI fail-safe (mouse into a corner).
-- `SCREEN_AUTONOMY=ask` confirms each click and keystroke.
-- **Residual risk:** with `auto`, a long task acts without asking for each step. Pages that hide what a button does can mislead it.
+- `SCREEN_AUTONOMY=ask` (the default) confirms WhatsApp calls and messages, click and typing requests, and a whole screen task once before it starts.
+- **Residual risk:** an approved task (or any task with `auto`) acts without asking for each step. Pages that hide what a button does can mislead it.
 
 ### 3. Files
 

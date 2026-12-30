@@ -2,6 +2,25 @@
 
 All notable changes. Versions follow [Semantic Versioning](https://semver.org/); the installers install a tagged release.
 
+## [0.3.1] - unreleased
+
+### Fixed
+- **Damaged data files no longer stop Sophia from starting.** A crash or power cut during a save could leave half a file, after which Sophia failed at start-up. Saves are now atomic (write a temporary file, then replace), and a damaged file is set aside as `NAME.corrupt-DATE.json` instead of crashing.
+- Adding an integration no longer replaces a hand-edited `mcp.json` that contains a typo; Sophia explains the error instead. An invalid `mcp.json` is reported in the log.
+- `sophia --cli` without an API key asks for one (or explains how to set it) instead of showing a Python traceback.
+- A rejected API key or no internet connection now gets a message that says what to do, instead of "Something went wrong".
+- A missing microphone is explained in plain words (how to connect or allow one) instead of "Error querying device -1".
+- The app reports its real version (it said 0.1.0).
+- On a Mac, "Documents" and the other everyday folders no longer point to a leftover `~/OneDrive` folder.
+
+### Added
+- SUPPORT.md, CodeQL security analysis, a version consistency test, README sections on why Sophia exists, the technology stack, memory use, known limitations and acknowledgements.
+
+### Changed
+- Sophia asks before WhatsApp calls and messages, clicking, typing and screen tasks (`SCREEN_AUTONOMY` now defaults to `ask`; set `auto` for the old behaviour).
+- Updated filelock, lxml_html_clean and pypdf (now 7.x) to versions without known vulnerabilities.
+- Dependabot no longer proposes major-version upgrades (they conflict with other pins and need manual review); security updates still arrive.
+
 ## [0.3.0] - 2026-11-15
 
 First public release.
@@ -46,4 +65,5 @@ First public release.
 
 Windows-only development version (not released).
 
+[0.3.1]: https://github.com/ds1734770-dot/Sophia/releases/tag/v0.3.1
 [0.3.0]: https://github.com/ds1734770-dot/Sophia/releases/tag/v0.3.0

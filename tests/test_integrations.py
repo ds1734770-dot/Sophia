@@ -260,3 +260,27 @@ def test_plugins_in_the_user_folder_need_trust(tmp_path):
     assert load_plugins(ToolRegistry(), [folder], trust=trust, needs_trust=[folder]) == []
 
     assert trust.untrust("hello.py") and not trust.untrust("hello.py")
+
+
+def test_adding_an_integration_never_overwrites_a_broken_config(tmp_path):
+
+    from app.tools.integration_tools import register_integration_tools
+    from app.tools.registry import ToolRegistry
+
+    config = tmp_path / "mcp.json"
+    config.write_text('{"servers": {"mine": {"command": "x"}')        # a typo
+
+    registry = ToolRegistry()
+
+    class Bridge:
+        def status(self):
+            return []
+
+    register_integration_tools(registry, Bridge(), config, [])
+
+    tool = registry.tools["add_mcp_server"]
+
+    ok, message = tool.handler(None, name="files", command="npx", args=["x"])
+
+    assert not ok and "error" in message
+    assert config.read_text() == '{"servers": {"mine": {"command": "x"}'

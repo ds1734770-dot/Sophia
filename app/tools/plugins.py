@@ -29,6 +29,8 @@ from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Any
 
+from app.settings.json_files import write_json
+
 log = logging.getLogger("sophia.plugins")
 
 TRUST_FILE = "trusted_plugins.json"
@@ -65,8 +67,7 @@ class PluginTrust:
         data = self._load()
         data[Path(plugin_path).name] = file_hash(plugin_path)
 
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        write_json(self.path, data)
 
     def untrust(self, name: str) -> bool:
 
@@ -75,7 +76,7 @@ class PluginTrust:
         if data.pop(Path(name).name, None) is None:
             return False
 
-        self.path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        write_json(self.path, data)
 
         return True
 

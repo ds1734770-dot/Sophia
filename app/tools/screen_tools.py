@@ -14,13 +14,13 @@ STRING = {"type": "string"}
 
 def autonomy_risk(screen_policy):
     """
-    The tier of an action on the screen: none when she is fully autonomous
-    (the default), a confirmation when the user chose to be asked.
+    The tier of an action on the screen: a confirmation (the default), or
+    none when the user chose to let her be fully autonomous.
     """
 
     policy = screen_policy if screen_policy is not None else {}
 
-    return lambda args: Risk.SAFE if policy.get("autonomy", "auto") == "auto" else Risk.CONFIRM
+    return lambda args: Risk.SAFE if policy.get("autonomy", "ask") == "auto" else Risk.CONFIRM
 
 
 GUARDED = ("click_on_screen", "type_text", "press_keys", "click_element", "type_in_element")

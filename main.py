@@ -19,6 +19,39 @@ import sys
 from app.logging_setup import setup_logging
 
 
+def ensure_cli_api_key():
+    """
+    The text console's version of the key dialog: use the key from the
+    environment, .env or the Keychain / Credential Manager, or ask for it.
+    """
+
+    import getpass
+    import os
+
+    import app.config.settings  # noqa: F401  (loads .env)
+    from app.config.secrets import get_stored_api_key, store_api_key
+
+    if os.getenv("GEMINI_API_KEY") or get_stored_api_key():
+        return True
+
+    print("Sophia needs a Gemini API key (free): https://aistudio.google.com/apikey")
+
+    if not sys.stdin.isatty():
+        print("Run `sophia --setup`, or set GEMINI_API_KEY, then start Sophia again.")
+        return False
+
+    key = getpass.getpass("Paste it here (hidden, Enter to quit): ").strip()
+
+    if not key:
+        return False
+
+    if not store_api_key(key):
+        # could not save it: use it for this session
+        os.environ["GEMINI_API_KEY"] = key
+
+    return True
+
+
 def run_cli():
 
     from app.sophia import Sophia
@@ -29,6 +62,9 @@ def run_cli():
             stream.reconfigure(encoding="utf-8", errors="replace")
 
     setup_logging()
+
+    if not ensure_cli_api_key():
+        sys.exit(2)
 
     assistant = Sophia()
     assistant.start()

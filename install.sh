@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Sophia installer for macOS.
 #
-#   curl -fsSL https://raw.githubusercontent.com/ds1734770-dot/Sophia/v0.3.0/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/ds1734770-dot/Sophia/v0.3.1/install.sh | bash
 #
-# Installs release v0.3.0 (SOPHIA_VERSION to choose another tag, or "main"
+# Installs release v0.3.1 (SOPHIA_VERSION to choose another tag, or "main"
 # for the latest code). Puts Sophia in ~/Sophia (SOPHIA_DIR to change), Python 3.12 and its
 # packages in ~/.venvs/sophia (SOPHIA_VENV), adds a `sophia` command, then
 # runs the first-run setup (API key, app scan, permissions, voice models).
@@ -12,7 +12,7 @@
 set -euo pipefail
 
 REPO="${SOPHIA_REPO:-https://github.com/ds1734770-dot/Sophia}"
-VERSION="${SOPHIA_VERSION:-v0.3.0}"
+VERSION="${SOPHIA_VERSION:-v0.3.1}"
 DIR="${SOPHIA_DIR:-$HOME/Sophia}"
 
 bold() { printf '\033[1m%s\033[0m\n' "$*"; }

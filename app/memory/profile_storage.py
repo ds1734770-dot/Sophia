@@ -1,5 +1,4 @@
-import json
-import os
+from app.settings.json_files import read_json, write_json
 from app.settings.paths import PROFILE_FILE
 
 
@@ -10,14 +9,9 @@ class ProfileStorage:
     @staticmethod
     def load():
 
-        if not os.path.exists(ProfileStorage.FILE_NAME):
-            return {}
-
-        with open(ProfileStorage.FILE_NAME, "r", encoding="utf-8") as file:
-            return json.load(file)
+        return read_json(ProfileStorage.FILE_NAME, {})
 
     @staticmethod
     def save(profile):
 
-        with open(ProfileStorage.FILE_NAME, "w", encoding="utf-8") as file:
-            json.dump(profile, file, indent=4)
+        write_json(ProfileStorage.FILE_NAME, profile, indent=4)

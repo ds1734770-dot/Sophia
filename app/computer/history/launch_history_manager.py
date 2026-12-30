@@ -1,7 +1,7 @@
-import json
 from datetime import datetime
 
 from app.settings.paths import APPLICATION_DATABASE
+from app.settings.json_files import read_json, write_json
 
 
 class LaunchHistoryManager:
@@ -14,33 +14,13 @@ class LaunchHistoryManager:
 
     def load(self):
 
-        if not self.file.exists():
-
-            return {}
-
-        with open(
-            self.file,
-            "r",
-            encoding="utf-8"
-        ) as f:
-
-            return json.load(f)
+        return read_json(self.file, {})
 
     # ------------------------------------------------
 
     def save(self, data):
 
-        with open(
-            self.file,
-            "w",
-            encoding="utf-8"
-        ) as f:
-
-            json.dump(
-                data,
-                f,
-                indent=4
-            )
+        write_json(self.file, data, indent=4)
 
     # ------------------------------------------------
 

@@ -1,5 +1,4 @@
-import json
-
+from app.settings.json_files import read_json, write_json
 from app.settings.paths import SUMMARY_FILE
 
 
@@ -9,17 +8,8 @@ class SummaryStorage:
 
     @classmethod
     def load(cls):
-        if not cls.FILE.exists():
-            return ""
-
-        try:
-            with open(cls.FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
-
-        except (OSError, ValueError):
-            return ""
+        return read_json(cls.FILE, "")
 
     @classmethod
     def save(cls, summary):
-        with open(cls.FILE, "w", encoding="utf-8") as f:
-            json.dump(summary, f, indent=4)
+        write_json(cls.FILE, summary, indent=4)

@@ -16,13 +16,31 @@
 
 > "Hey Sophia, open YouTube" · "Open Chrome" · "Find my resume and summarize it" · "Remind me at 6pm" · "What's using my memory?" · "Call Mom on WhatsApp"
 
+## Why Sophia
+
+Desktop assistants either only chat, or only run fixed commands. Sophia does the work on your own computer:
+- it finds the right app, file or button;
+- it chains steps ("find my resume and summarize it");
+- it confirms before it changes anything.
+
+Speech recognition and the voice run offline. There is no account, no server and no telemetry, and the code is open, so you can see exactly what it may do.
+
+**Built with:**
+- Python 3.12 and PySide6 (Qt) for the interface.
+- Google Gemini (the `google-genai` SDK) for understanding and tool calling.
+- Moonshine and faster-whisper for offline speech recognition.
+- Piper for the offline voice.
+- macOS Accessibility (PyObjC) and Windows UI Automation for reading the screen.
+- PyAutoGUI for mouse and keyboard.
+- MCP for integrations.
+
 ## Before you install
 
 You need three things:
 
 | | |
 | --- | --- |
-| **A computer** | macOS 13 or later (Apple silicon or Intel), or Windows 10/11, with about 2 GB free |
+| **A computer** | macOS 13 or later (Apple silicon or Intel), or Windows 10/11, with about 2 GB of disk and 4 GB of memory (Sophia uses about 1.4 GB with voice on, about 300 MB with `--no-voice`) |
 | **A Gemini API key** (free) | Sophia's "brain". See the steps below; it takes two minutes |
 | **A microphone** (optional) | for "Hey Sophia" and voice requests; typing works without one |
 
@@ -43,29 +61,29 @@ The setup asks you to paste it and stores it in the macOS Keychain or Windows Cr
 macOS (Terminal):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ds1734770-dot/Sophia/v0.3.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ds1734770-dot/Sophia/v0.3.1/install.sh | bash
 ```
 
 Windows (PowerShell, no admin needed):
 
 ```powershell
-irm https://raw.githubusercontent.com/ds1734770-dot/Sophia/v0.3.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/ds1734770-dot/Sophia/v0.3.1/install.ps1 | iex
 ```
 
-These install the **v0.3.0 release** (not the moving `main` branch). The SHA-256 of each installer is listed on the [release page](https://github.com/ds1734770-dot/Sophia/releases/tag/v0.3.0) if you want to check it.
+These install the **v0.3.1 release** (not the moving `main` branch). The SHA-256 of each installer is listed on the [release page](https://github.com/ds1734770-dot/Sophia/releases/tag/v0.3.1) if you want to check it.
 
 ### Option B: read the scripts first, then run them
 
 macOS:
 
 ```bash
-git clone --branch v0.3.0 https://github.com/ds1734770-dot/Sophia.git ~/Sophia
+git clone --branch v0.3.1 https://github.com/ds1734770-dot/Sophia.git ~/Sophia
 cd ~/Sophia
 less scripts/setup_mac.sh        # read what it will do
 scripts/setup_mac.sh
 ```
 
-Windows: download [install.ps1](https://github.com/ds1734770-dot/Sophia/blob/v0.3.0/install.ps1), read it, then run `powershell -ExecutionPolicy Bypass -File install.ps1`.
+Windows: download [install.ps1](https://github.com/ds1734770-dot/Sophia/blob/v0.3.1/install.ps1), read it, then run `powershell -ExecutionPolicy Bypass -File install.ps1`.
 
 ### What happens next: the setup
 
@@ -184,7 +202,7 @@ Sophia can operate whatever is on your screen, the way a person would, in three 
 2. **Skills, no AI:** "Open WhatsApp and call Srino", "video call Mom on WhatsApp", "message Raj on WhatsApp saying I'll be late". They open WhatsApp, find the chat, and call or send through the accessibility tree, so they are quick and do not use the Gemini quota. If WhatsApp is not signed in, she says so.
 3. **The screen agent, for anything else:** "search YouTube for lofi and play the first video". Gemini decides each step; after every action it is shown the screen again (numbered controls and what changed) to check its own work. It stops when it is done, when it needs to ask you something, at 25 steps or 3 minutes, or when you stop it.
 
-**Autonomy.** By default she works through a task without asking (`SCREEN_AUTONOMY=auto`); `ask` makes her confirm each click and keystroke. While she works, an amber border and a "Sophia is working" pill show on the screen, ripples mark where she clicks, and every step appears in the chat's live steps card.
+**Autonomy.** By default (`SCREEN_AUTONOMY=ask`) she asks before a WhatsApp call or message, before each click or typing request, and once before a whole screen task; `auto` lets her act without asking. While she works, an amber border and a "Sophia is working" pill show on the screen, ripples mark where she clicks, and every step appears in the chat's live steps card.
 
 **Stopping her.** Press **Ctrl+Alt+X** (`STOP_HOTKEY`), click the red **Stop** chip, or throw the mouse into a screen corner. The next action is refused and the task ends.
 
@@ -201,7 +219,7 @@ Gemini decides. Sophia gives it a set of tools (open app, search the web, read a
 Every action goes through one registry with three tiers:
 
 - **Runs immediately:** reading and low-risk actions (open an app, search the web, find or read files, check status).
-- **Asks first:** closing apps, writing, renaming, moving or copying files, clicking and typing on the screen (with `SCREEN_AUTONOMY=ask`), running shell commands. Answer **Yes**, **No**, or **Always allow** to stop asking for that kind of action until Sophia restarts. Shell commands can never be "always allowed". Looking at the screen (a screenshot sent to Gemini) happens when a request needs it; turn on **Ask before looking at my screen** in the chat menu to confirm each one.
+- **Asks first:** closing apps, writing, renaming, moving or copying files, clicking and typing on the screen, WhatsApp calls and messages (unless `SCREEN_AUTONOMY=auto`), running shell commands. Answer **Yes**, **No**, or **Always allow** to stop asking for that kind of action until Sophia restarts. Shell commands can never be "always allowed". Looking at the screen (a screenshot sent to Gemini) happens when a request needs it; turn on **Ask before looking at my screen** in the chat menu to confirm each one.
 - **Asks with a warning:** deleting files (they go to the Recycle Bin or Trash), shutdown or restart (30 second countdown), shell commands that change things, adding integrations.
 
 Rules that apply on top:
@@ -346,7 +364,7 @@ Gemini model names change often: when Google retires one, set `MODEL_NAME` and `
 | `WAKE_THRESHOLD` | `0.5` | openWakeWord models only: lower is more sensitive |
 | `HIDE_HOTKEY` | `alt+s` (Mac: `ctrl+alt+h`) | Global shortcut that hides or shows the car (`alt` is Option and `win` is Cmd on a Mac) |
 | `STOP_HOTKEY` | `ctrl+alt+x` | Stops a screen task at once |
-| `SCREEN_AUTONOMY` | `auto` | `auto` works through a task without asking; `ask` confirms every click and keystroke |
+| `SCREEN_AUTONOMY` | `ask` | `ask` confirms WhatsApp, clicks and typing, and a whole screen task once; `auto` acts without asking |
 | `SCREEN_MAX_STEPS` / `SCREEN_MAX_SECONDS` | `25` / `180` | Limits for one screen task |
 | `SCREEN_BLOCKED` | (empty) | Extra window-title words she must never touch (comma separated) |
 | `CAR_WIDTH` | `130` | Width of the car in pixels (70 to 300) |
@@ -361,18 +379,30 @@ Your data (chat history, profile, notes, schedule, routines, logs) stays on your
 ## Project layout
 
 ```
+main.py           entry point (the `sophia` command)
 app/
-  brain/      routing, Gemini client, model pool, local fast path
-  tools/      tool registry (safety tiers) and every tool: files, web, shell, screen,
-              reminders, notes, system, MCP bridge, plugins, undo, action log
-  computer/   app discovery and launching, windows, system controls, screen control, shell
-  file/       path policy, whole-PC search, file manager
-  planner/    schedule, timers, routines and the background reminder service
-  memory/     history, profile, summaries
-  voice/      speech-to-text, spoken replies, neural voice, wake word
-  ui/         PySide6 desktop window
-tests/        pytest suite (runs headless)
+  brain/          routing, Gemini client, model pool, local fast path
+  tools/          tool registry (safety tiers) and every tool: files, web, shell, screen,
+                  reminders, notes, system, MCP bridge, plugins, undo, action log
+  computer/       apps, windows, system controls, screen control, shell, accessibility;
+                  macos.py and the Windows modules are the platform adapters
+  agent/          screen agent, skills (WhatsApp), screen guard and stop control
+  agents/         hub that shows what other AI agents are doing
+  file/           path policy, whole-computer search, file manager
+  planner/        schedule, timers, routines and the background reminder service
+  memory/         history, profile, summaries
+  voice/          wake phrase, speech-to-text, spoken replies
+  ui/             PySide6 floating character and chat window
+  context/        what Sophia knows about the computer up front
+  settings/       data folder location, safe JSON storage
+  setup_wizard.py `sophia --setup`
+plugins/          example plugin
+scripts/          setup, build, license check, wake benchmark, screenshots
+docs/             architecture, threat model, images
+tests/            pytest suite (runs headless, no network or API key)
 ```
+
+More detail and how-to guides: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Develop
 
@@ -395,6 +425,17 @@ pip install pyinstaller
 
 This produces `dist\Sophia\Sophia.exe`. The packaged app keeps its data in `%APPDATA%\Sophia`. An installer (for example Inno Setup) can wrap the folder. The folder includes GPL-3.0 code (the Piper voice), so distribute it under the GPL, or build with `.\scripts\build.ps1 -WithoutPiper` (see Licensing). Signed builds are on the roadmap.
 
+## Known limitations
+
+- **English only** (interface, wake phrase, speech recognition).
+- **Gemini only** for now: an internet connection and your own key are needed for anything beyond the local commands. The free tier has daily limits; the screen agent uses one request per step.
+- **No Linux** yet.
+- **Builds are not signed**: you install from source with the scripts (no Gatekeeper or SmartScreen-approved app yet).
+- **Screen control** cannot drive administrator windows, the lock screen, UAC prompts or games; on macOS it needs the Accessibility and Screen Recording permissions.
+- **"Hey Sophia"** needs a microphone, and the recognizer (about 1.4 GB of memory in total with voice on). In loud rooms it can miss you or, rarely, wake by mistake.
+- **The WhatsApp skills** depend on how the WhatsApp app labels its buttons and can break when WhatsApp changes its layout.
+- Tested on macOS (Apple silicon) and Windows in CI; the Windows installer and the Intel Mac path have had less real-world use.
+
 ## Roadmap
 
 Tracked as [issues](https://github.com/ds1734770-dot/Sophia/issues); the ones marked `good first issue` are a good place to start.
@@ -408,7 +449,7 @@ Tracked as [issues](https://github.com/ds1734770-dot/Sophia/issues); the ones ma
 
 ## Contributing
 
-Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [architecture guide](docs/ARCHITECTURE.md). Please follow the [code of conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [architecture guide](docs/ARCHITECTURE.md). Please follow the [code of conduct](CODE_OF_CONDUCT.md). Need help? See [SUPPORT.md](SUPPORT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Privacy and security
 
@@ -426,3 +467,7 @@ Sophia's own code is **MIT** ([LICENSE](LICENSE)). It relies on third-party pack
 - Google Gemini is used through your own API key under Google's terms.
 
 This is a summary, not legal advice.
+
+## Acknowledgements
+
+Sophia stands on great open-source work: [Moonshine](https://github.com/usefulsensors/moonshine) and [faster-whisper](https://github.com/SYSTRAN/faster-whisper) / [Whisper](https://github.com/openai/whisper) for speech recognition, [Piper](https://github.com/OHF-Voice/piper1-gpl) and the voice **Jenny (Dioco)** for speech, [openWakeWord](https://github.com/dscripka/openWakeWord), [PySide6 / Qt](https://www.qt.io/qt-for-python), [PyAutoGUI](https://github.com/asweigart/pyautogui), [PyObjC](https://github.com/ronaldoussoren/pyobjc), [uiautomation](https://github.com/yinkaisheng/Python-UIAutomation-for-Windows), [trafilatura](https://github.com/adbar/trafilatura), [ddgs](https://github.com/deedy5/ddgs), [uv](https://github.com/astral-sh/uv), the [Model Context Protocol](https://modelcontextprotocol.io), and Google's Gemini API.

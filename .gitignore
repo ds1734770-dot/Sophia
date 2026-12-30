@@ -34,3 +34,12 @@ dist/
 coverage.xml
 htmlcov/
 *.egg-info/
+
+# Tool caches and editors
+.ruff_cache/
+.mypy_cache/
+.idea/
+
+# Other local environment files (the example stays tracked)
+.env.*
+!.env.example

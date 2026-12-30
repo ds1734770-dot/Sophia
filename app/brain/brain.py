@@ -79,7 +79,7 @@ class Brain:
         settings = Settings()
 
         # Does looking at the screen need a yes first? (menu setting) And how
-        # much may she do on the screen without asking? ("auto": a whole task)
+        # much may she do on the screen without asking? ("ask": nothing)
         self.screen_policy = {"confirm": False, "autonomy": settings.screen_autonomy}
 
         # the places she never touches, and the leash for a screen task
